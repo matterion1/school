@@ -44,24 +44,15 @@ begin
 end;
 
 function cnt_swaps_selection(var arr:Tarr; N:longint):longint;
-var i, index, first_pos,swaps:longint;
+var i, index, first,swaps:longint;
 begin
   swaps := 0;
-  first_pos := 1;
+  first := arr[1];
   for i := 1 to N - 1 do
   begin
     index := min_element(arr, N, i);
-    if i <> index
-    then if first_pos = i
-         then begin
-           inc(swaps);
-           first_pos := index;
-         end
-         else if first_pos = index
-              then begin
-                     inc(swaps);
-                     first_pos := i;
-              end;
+    if ((first = arr[i]) or (first = arr[index])) and (i <> index)
+    then inc(swaps);
     swap(arr[i],arr[index]);
   end;
   cnt_swaps_selection := swaps;
