@@ -1,0 +1,36 @@
+type count = array[0..9] of longint;
+
+
+
+procedure fill_array(var cnt:count; N:longint);
+begin
+  if N = 0
+  then inc(cnt[0]);
+  while N <> 0 do
+  begin
+    inc(cnt[N mod 10]);
+    N := N div 10;
+  end;
+end;
+
+procedure write_numbers(cnt:count);
+var i:longint;
+begin
+  for i := 0 to 9 do
+  begin
+    if cnt[i] > 0
+    then write(i, ' ');
+  end;
+end;
+
+
+
+  
+
+var cnt:count; N:longint;
+
+begin
+  read(N);
+  fill_array(cnt, N);
+  write_numbers(cnt);
+end.
