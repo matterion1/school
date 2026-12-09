@@ -276,3 +276,36 @@ begin
     arr[j+1] := etalon;
   end;
 end;
+
+
+procedure restore_heap(var arr:Tarr; father, last_index:longint);
+var max_son:longint;
+begin
+  while (father <= last_index div 2) do
+  begin
+    max_son := father * 2;
+    if (max_son + 1 <= last_index) and (arr[max_son] < arr[max_son + 1])
+    then inc(max_son);
+    if arr[father] < arr[max_son]
+    then begin
+      swap(arr[max_son], arr[father]);
+      father := max_son;
+    end
+    else father := last_index;
+  end;
+end;
+
+
+procedure heap_sort(var arr:Tarr; N:longint);
+var i:longint;
+begin
+  for i := N div 2 downto 1 do
+  begin
+    restore_heap(arr, i, N);
+  end;
+  for i := N downto 2 do
+  begin
+    swap(arr[1], arr[i]);
+    restore_heap(arr, 1, i - 1);
+  end;
+end;
